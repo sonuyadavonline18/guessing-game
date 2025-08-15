@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess the Number 🎯</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        #game-box {
+            background: white;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input {
+            padding: 8px;
+            width: 100px;
+            font-size: 16px;
+        }
+        button {
+            padding: 8px 12px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-box">
+        <h1>🎯 Guess the Number</h1>
+        <p>I'm thinking of a number between 1 and 100. Can you guess it?</p>
+        <input type="number" id="guess" min="1" max="100">
+        <button onclick="checkGuess()">Guess</button>
+        <p id="message"></p>
+        <p>Attempts left: <span id="attempts">10</span></p>
+    </div>
+
+    <script>
+        let secretNumber = Math.floor(Math.random() * 100) + 1;
+        let attemptsLeft = 10;
+
+        function checkGuess() {
+            let userGuess = parseInt(document.getElementById("guess").value);
+            let message = document.getElementById("message");
+
+            if (attemptsLeft > 0) {
+                if (userGuess === secretNumber) {
+                    message.innerHTML = `✅ Correct! The number was ${secretNumber}. 🎉 You win!`;
+                    attemptsLeft = 0;
+                } else if (userGuess > secretNumber) {
+                    message.innerHTML = "📈 Too High! Try again.";
+                    attemptsLeft--;
+                } else {
+                    message.innerHTML = "📉 Too Low! Try again.";
+                    attemptsLeft--;
+                }
+                document.getElementById("attempts").innerText = attemptsLeft;
+            } else {
+                message.innerHTML = `❌ Game Over! The number was ${secretNumber}.`;
+            }
+        }
+    </script>
+
+</body>
+</html>
